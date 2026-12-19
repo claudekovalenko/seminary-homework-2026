@@ -1472,6 +1472,10 @@ function bigTasks(data, tasks, { from = startOfToday(), minMinutes = 120 } = {})
 /** Which tasks a grading category covers. Every field present has to match. */
 function inCategory(task, m) {
   if (!m) return false;
+  // A syllabus sometimes puts two unlike things under one weight — Ecclesial
+  // Theology's 40% covers the reading log and the response papers together —
+  // and the fields below can only narrow, never combine.
+  if (m.any) return m.any.some((x) => inCategory(task, x));
   if (m.kind && !m.kind.includes(task.kind)) return false;
   if (m.type && !m.type.includes(task.type)) return false;
   if (m.unit && !m.unit.includes(task.unit)) return false;
@@ -2234,7 +2238,7 @@ const {emphasisRuns, EM: EM_MARK, STRONG: STRONG_MARK} = __mod_text;
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v45 · 2026-11-19';
+const BUILD = 'v46 · 2026-12-19';
 
 let DATA = null;
 let TASKS = [];
