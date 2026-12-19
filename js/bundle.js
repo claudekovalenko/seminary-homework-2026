@@ -1578,6 +1578,41 @@ function gradeReport(course, tasks, { scores = {}, effort = {}, target = 60, sca
   };
 }
 
+/* ---------- terms ---------- */
+
+/**
+ * The courses grouped by term, newest first, each marked finished or not.
+ *
+ * A term is finished once its last class has been and gone. That is not the
+ * same as its work being done — Applied Theology's meetings never had dates to
+ * miss — so a finished term keeps everything it is still owed, and keeps it
+ * tickable. What it loses is the right to be quoted alongside the term you are
+ * actually in: "187 hours left across four courses" is a useless number when
+ * 119 of those hours belong to classes that stopped meeting a fortnight ago.
+ */
+function terms(data, from = startOfToday()) {
+  const byTerm = new Map();
+  for (const course of data.courses) {
+    const name = course.term || data.term || 'Term';
+    const g = byTerm.get(name) || { name, courses: [], last: null };
+    g.courses.push(course);
+    for (const session of course.sessions) {
+      const when = sessionDate(course, session);
+      if (when && (!g.last || when > g.last)) g.last = when;
+    }
+    byTerm.set(name, g);
+  }
+  return [...byTerm.values()]
+    .map((g) => ({ ...g, finished: Boolean(g.last) && daysBetween(from, parseDate(g.last)) < 0 }))
+    .sort((a, b) => (a.last && b.last ? b.last.localeCompare(a.last) : 0));
+}
+
+/** The term you are actually in: the first one still to finish. */
+function currentTerm(data, from = startOfToday()) {
+  const all = terms(data, from);
+  return all.find((t) => !t.finished) || all[0] || null;
+}
+
 /* ---------- the cheap points ---------- */
 
 /**
@@ -1943,7 +1978,7 @@ function deadlines(tasks, { from = startOfToday(), withinDays = 21, includeDone 
   }
   return [...groups.values()].sort((a, b) => a.date - b.date);
 }
-return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, letterFor, gradeReport, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
+return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, letterFor, gradeReport, terms, currentTerm, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
 })();
 const __mod_notify = (() => {
 const {settings, hasFired, markFired, updateSettings} = __mod_store;
@@ -2238,7 +2273,7 @@ const {emphasisRuns, EM: EM_MARK, STRONG: STRONG_MARK} = __mod_text;
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v46 · 2026-12-19';
+const BUILD = 'v47 · 2026-12-19';
 
 let DATA = null;
 let TASKS = [];
@@ -3441,6 +3476,24 @@ function deadlineRow(g) {
  * whether next week could be made easier. So the number is worked out — the
  * hours the class after next would add — and the switch sits next to it.
  */
+// How far ahead the plan may reach. Three choices rather than a switch: a week
+// is the useful default inside a term, but a month of runway before one starts
+// is wasted on it — eight weeks of reading are already published, and dribbling
+// week one across all of it is six minutes a day of nothing.
+const AHEAD_CHOICES = [
+  { n: 0, label: 'Next class only' },
+  { n: 1, label: 'A week ahead' },
+  { n: 3, label: 'A month ahead' }
+];
+
+function aheadChips(now) {
+  return AHEAD_CHOICES.map(
+    (c) => `<button class="chip ${c.n === now ? 'on' : ''}" data-action="set-ahead" data-ahead="${c.n}">
+              ${esc(c.label)}
+            </button>`
+  ).join('');
+}
+
 function getAheadCard() {
   const on = (store.settings().aheadClasses ?? 0) >= 1;
 
@@ -3497,10 +3550,7 @@ function getAheadCard() {
                  : ''
              }`
       }
-      <div class="chips">
-        <button class="chip ${on ? '' : 'on'}" data-action="set-ahead" data-ahead="0">Just the next class</button>
-        <button class="chip ${on ? 'on' : ''}" data-action="set-ahead" data-ahead="1">A week ahead</button>
-      </div>
+      <div class="chips">${aheadChips(store.settings().aheadClasses ?? 0)}</div>
     </section>`;
 }
 
@@ -3705,9 +3755,11 @@ function viewPlan() {
           <div class="tags">${modePill(session)}</div>
           ${
             alsoPlanned.length
-              ? `<p class="note ahead-note">Working a week ahead: ${esc(
-                  alsoPlanned.map((x) => x.topic).join(', ')
-                )} is planned in here too, against <strong>this</strong> class's date rather than its own.</p>`
+              ? `<p class="note ahead-note">Working ${
+                  alsoPlanned.length === 1 ? 'a week' : `${alsoPlanned.length} classes`
+                } ahead: ${esc(alsoPlanned.map((x) => x.topic).join(', '))} ${
+                  alsoPlanned.length === 1 ? 'is' : 'are'
+                } planned in here too, against <strong>this</strong> class's date rather than its own.</p>`
               : ''
           }
           ${progressBar(w)}
@@ -3857,8 +3909,65 @@ function laterClassesCard() {
  * where is my time worth most" — and that one cannot be answered a course at a
  * time.
  */
+/**
+ * Terms that have finished, folded away but not written off.
+ *
+ * Work that was never done in a term that has ended is still owed — and in the
+ * case of a course whose meetings you arrange yourself, never even had a date
+ * to be late against. It stays counted and stays reachable; it simply stops
+ * being added to the figure for the term you are in.
+ */
+function pastTermsFold(past) {
+  if (!past.length) return '';
+  const reports = past
+    .map((c) => S.gradeReport(c, TASKS, { scores: store.grades(), effort: store.gradeEffort(), target: store.settings().gradeTarget ?? 60, scale: DATA.gradeScale || [] }))
+    .filter(Boolean);
+  if (!reports.length) return '';
+  const owed = reports.reduce((n, r) => n + r.minutesLeft, 0);
+  const id = 'past-terms';
+  // Reference, not news: a finished term stays shut unless you have opened it.
+  const shut = store.settings().collapsed?.[id] !== false;
+  const names = [...new Set(past.map((c) => c.term).filter(Boolean))].join(', ');
+
+  return `
+    <details class="fold past-terms" ${shut ? '' : 'open'}>
+      <summary data-collapse="${esc(id)}">
+        <span class="fold-title">${esc(names || 'Earlier terms')}</span>
+        <span class="card-when">finished${owed ? ` · ${S.formatMinutes(owed)} never done` : ''}</span>
+      </summary>
+      <p class="note">
+        These classes have stopped meeting. Anything still unticked is kept and still counts toward
+        those courses, but it is out of the figures above — a term you are no longer in should not be
+        quoted alongside the one you are.
+      </p>
+      <ul class="gs-list">
+        ${reports
+          .map(
+            (r) => `<li class="gs"><a class="gs-link" href="#course:${esc(r.course.id)}">
+              <div class="gs-head">
+                <span class="gs-title">${dot(r.course.color)}${esc(r.course.short || r.course.name)}</span>
+                <span class="gs-bank">${esc(fmtPts(r.earned))}<small> / ${esc(fmtPts(r.max))}</small></span>
+              </div>
+              <div class="gs-meta"><span>${esc(S.formatMinutes(r.minutesLeft))} never done</span></div>
+            </a></li>`
+          )
+          .join('')}
+      </ul>
+    </details>`;
+}
+
 function gradeSummaryCard(graded) {
   if (!graded.length) return '';
+  const live = new Set(
+    S.terms(DATA)
+      .filter((t) => !t.finished)
+      .flatMap((t) => t.courses.map((c) => c.id))
+  );
+  const past = graded.filter((c) => !live.has(c.id));
+  graded = graded.filter((c) => live.has(c.id));
+  if (!graded.length) {
+    graded = past.splice(0, past.length);
+  }
   const target = store.settings().gradeTarget ?? 60;
   const scale = DATA.gradeScale || [];
 
@@ -3889,7 +3998,9 @@ function gradeSummaryCard(graded) {
     <section class="card">
       <h2>Where you stand</h2>
       <p class="note">
-        ${esc(S.formatMinutes(hours))} of work left across ${reports.length} courses.
+        ${esc(S.formatMinutes(hours))} of work left across ${reports.length} course${
+          reports.length === 1 ? '' : 's'
+        }.
         ${cheapest
           ? `The softest target is <strong>${esc(cheapest.course.short || cheapest.course.name)}</strong>,
              where <strong>${esc(fmtPts(cheapest.pts))} of its 100 points</strong> are still handed out for
@@ -3941,6 +4052,7 @@ function gradeSummaryCard(graded) {
           })
           .join('')}
       </ul>
+      ${pastTermsFold(past)}
     </section>`;
 }
 
@@ -3960,9 +4072,31 @@ function viewSchedule() {
 
   return `
     ${gradeSummaryCard(graded)}
-    <section class="card">
-      <h2>${esc(DATA.term)} — full schedule</h2>
-      <div class="schedule">
+    ${S.terms(DATA)
+      .map((term) => {
+        const ids = new Set(term.courses.map((c) => c.id));
+        const mine = rows.filter((r) => ids.has(r.course.id));
+        if (!mine.length) return '';
+        const id = `term:${term.name}`;
+        // The term you are in is open; one that has stopped meeting is a
+        // reference, not a plan, so it starts shut.
+        const shut = term.finished ? store.settings().collapsed?.[id] !== false : store.isCollapsed(id);
+        return `
+        <details class="card fold" ${shut ? '' : 'open'}>
+          <summary data-collapse="${esc(id)}">
+            <span class="fold-title">${esc(term.name)}</span>
+            <span class="card-when">${mine.length} classes${term.finished ? ' · finished' : ''}</span>
+          </summary>
+          <div class="schedule">${scheduleRows(mine, today)}</div>
+        </details>`;
+      })
+      .join('')}
+    ${arrangedSection()}`;
+}
+
+/** The rows of one term's schedule. */
+function scheduleRows(rows, today) {
+  return `
         ${rows
           .map(({ course, session, date }) => {
             const past = date < today;
@@ -4009,10 +4143,7 @@ function viewSchedule() {
               }</ul>
             </details>`;
           })
-          .join('')}
-      </div>
-    </section>
-    ${arrangedSection()}`;
+          .join('')}`;
 }
 
 /** Every distinct work assigned this term, with where it is used. */
@@ -4659,19 +4790,13 @@ function viewSettings() {
       <h2>Working a week ahead</h2>
       <p class="note">
         The plan normally carries one class per course — the next one, the only work with a
-        deadline you can be behind on. Turn this on and the class after it is planned in too,
-        against <em>this</em> week's date rather than its own, which is what being a week ahead
-        actually means. It roughly doubles the daily figure while you catch the extra week up,
-        and then settles back to a normal week's reading done seven days early.
+        deadline you can be behind on. Reach further and the classes after it are planned in too,
+        against the nearer date, which is what being ahead actually means. It raises the daily
+        figure while you catch the extra weeks up, then settles back to a normal week's reading
+        finished early. A month is worth choosing when a term has not started yet: the reading is
+        already published, and the alternative is spreading one week's reading across four.
       </p>
-      <div class="chips">
-        <button class="chip ${(s.aheadClasses ?? 0) === 0 ? 'on' : ''}" data-action="set-ahead" data-ahead="0">
-          Just the next class
-        </button>
-        <button class="chip ${(s.aheadClasses ?? 0) === 1 ? 'on' : ''}" data-action="set-ahead" data-ahead="1">
-          A week ahead
-        </button>
-      </div>
+      <div class="chips">${aheadChips(s.aheadClasses ?? 0)}</div>
       <p class="note">
         ${
           (s.aheadClasses ?? 0) === 1
