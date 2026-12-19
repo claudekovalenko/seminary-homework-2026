@@ -10,7 +10,8 @@
     "material: names the physical thing a reading lives in, when that differs from \"source\" — so a book assigned four times is attached once. A chapter photocopied out of a collection is its own thing, not the collection: the three Christian Dogmatics chapters are by three different authors and arrive as three separate PDFs, so each carries its own material and its own attachment.",
     "suggest: a date the app offers for a meeting you arrange yourself — inside the window the syllabus gives, one tap to accept, and overridden the moment you pick your own.",
     "grading: per-course weights read off the syllabi. basis 'completion' means the syllabus gives credit for doing the work, so ticks drive the figure; 'performance' means only a real mark counts and the app will not guess one. watch: the things in a syllabus that cost people marks.",
-    "effortMinutes on an exam is revision time, so the planner paces it instead of letting 20% of a grade arrive as a checkbox on the day. dependsOnOthers marks work that waits on somebody else's calendar and so cannot be started in its due week."
+    "effortMinutes on an exam is revision time, so the planner paces it instead of letting 20% of a grade arrive as a checkbox on the day. dependsOnOthers marks work that waits on somebody else's calendar and so cannot be started in its due week.",
+    "term on a course says which term it belongs to. A term whose last class has been and gone is folded away rather than dropped: work never finished in it is still counted and still tickable, it just stops being quoted alongside the term you are actually in."
   ],
   "courses": [
     {
@@ -434,7 +435,8 @@
       "instructor": "David Larson",
       "location": "Aiea Heights Church, 99-400 Aiea Heights Dr, Aiea, HI 96701",
       "syllabus": "./syllabi/theology-1-theo-7003-fall-2026.pdf",
-      "credits": 3
+      "credits": 3,
+      "term": "Fall 2026"
     },
     {
       "id": "theo2",
@@ -899,7 +901,8 @@
           "Papers need a word count at the bottom and go up as a PDF to Populi, in SBL style, 2nd ed.",
           "The syllabus contradicts itself on Weekly Comments: §5.4 says every class “except the first”, but the schedule table lists Student Questions against Oct 20 as well. Six are scheduled here, matching the table. Worth one question in class so you are not short one at the end."
         ]
-      }
+      },
+      "term": "Fall 2026"
     },
     {
       "id": "greek",
@@ -1502,7 +1505,8 @@
           "Quizzes draw on your John 1:1–18 translation & diagram as well as the chapter, so the T&D work pays twice.",
           "Check whether your programme needs a C (70) rather than a D- (60) for this to count toward the degree or to clear the prerequisite for next semester's exegesis course."
         ]
-      }
+      },
+      "term": "Fall 2026"
     },
     {
       "id": "applied3",
@@ -1755,7 +1759,8 @@
           "The first two book discussions are meant to be scheduled in the first half of term.",
           "Securing a preaching slot depends on other people's calendars — start asking early, and contact the professor for an alternative if you cannot get one."
         ]
-      }
+      },
+      "term": "Fall 2026"
     },
     {
       "id": "eccl",
@@ -2086,7 +2091,8 @@
           "The reading log is self-reported and all of it is due March 16. Nothing is checked week to week, so the log is the grade.",
           "This syllabus's cheating policy names letting AI write or edit your work, with an immediate failing grade for the course."
         ]
-      }
+      },
+      "term": "Spring 2027"
     }
   ],
   "gradeScale": [

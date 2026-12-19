@@ -2486,3 +2486,13 @@ details.fold.ahead > summary::-webkit-details-marker {
   margin-bottom: 8px;
 }
 
+.past-terms {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.past-terms .gs-link {
+  padding: 9px 0;
+}
+

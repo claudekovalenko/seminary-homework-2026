@@ -821,6 +821,41 @@ export function gradeReport(course, tasks, { scores = {}, effort = {}, target = 
   };
 }
 
+/* ---------- terms ---------- */
+
+/**
+ * The courses grouped by term, newest first, each marked finished or not.
+ *
+ * A term is finished once its last class has been and gone. That is not the
+ * same as its work being done — Applied Theology's meetings never had dates to
+ * miss — so a finished term keeps everything it is still owed, and keeps it
+ * tickable. What it loses is the right to be quoted alongside the term you are
+ * actually in: "187 hours left across four courses" is a useless number when
+ * 119 of those hours belong to classes that stopped meeting a fortnight ago.
+ */
+export function terms(data, from = startOfToday()) {
+  const byTerm = new Map();
+  for (const course of data.courses) {
+    const name = course.term || data.term || 'Term';
+    const g = byTerm.get(name) || { name, courses: [], last: null };
+    g.courses.push(course);
+    for (const session of course.sessions) {
+      const when = sessionDate(course, session);
+      if (when && (!g.last || when > g.last)) g.last = when;
+    }
+    byTerm.set(name, g);
+  }
+  return [...byTerm.values()]
+    .map((g) => ({ ...g, finished: Boolean(g.last) && daysBetween(from, parseDate(g.last)) < 0 }))
+    .sort((a, b) => (a.last && b.last ? b.last.localeCompare(a.last) : 0));
+}
+
+/** The term you are actually in: the first one still to finish. */
+export function currentTerm(data, from = startOfToday()) {
+  const all = terms(data, from);
+  return all.find((t) => !t.finished) || all[0] || null;
+}
+
 /* ---------- the cheap points ---------- */
 
 /**
