@@ -1,5 +1,5 @@
 {
-  "term": "Fall 2026",
+  "term": "Fall 2026 – Spring 2027",
   "generated": "2026-08-08",
   "notes": [
     "Dates transcribed from the course syllabi. Numbered ordering is the suggested reading order.",
@@ -1754,6 +1754,337 @@
           "Nothing here has a date until you arrange it. That makes it the easiest thing in your schedule to let slide to December, when every other deadline lands at once.",
           "The first two book discussions are meant to be scheduled in the first half of term.",
           "Securing a preaching slot depends on other people's calendars — start asking early, and contact the professor for an alternative if you cannot get one."
+        ]
+      }
+    },
+    {
+      "id": "eccl",
+      "name": "Ecclesial Theology",
+      "short": "Eccl",
+      "color": "#7a5ea8",
+      "meetingDay": "Tuesday",
+      "classTime": "19:00",
+      "endTime": "20:45",
+      "code": "ECCL 6108",
+      "instructor": "Taylor Brazilian, Todd Morikawa",
+      "location": "Aiea Heights Church, 99-400 Aiea Heights Dr, Aiea, HI 96701",
+      "syllabus": "./syllabi/ecclesial-theology-eccl-6108-spring-2027.pdf",
+      "credits": 3,
+      "sessions": [
+        {
+          "date": "2027-01-19",
+          "topic": "Intro to Ecclesial Theology and the Church",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Turretin, Institutes of Elenctic Theology, vol. 3",
+              "ref": "on the Church, questions 1–4 (pp. 1–26)",
+              "ranges": [
+                [
+                  1,
+                  26
+                ]
+              ],
+              "driver": true
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Response paper",
+              "type": "assignment",
+              "note": "400–500 words on the reading, uploaded to Moodle before class starts. One theological concept assessed (7 pts) plus application to local church life (3 pts)."
+            }
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "topic": "Unity of the Catholic Church",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Turretin, Institutes of Elenctic Theology, vol. 3",
+              "ref": "questions 5–7 (pp. 27–41)",
+              "ranges": [
+                [
+                  27,
+                  41
+                ]
+              ],
+              "driver": true
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Response paper",
+              "type": "assignment",
+              "note": "400–500 words on the reading, uploaded to Moodle before class starts. One theological concept assessed (7 pts) plus application to local church life (3 pts)."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-02",
+          "topic": "The Glory of the Church",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Turretin, Institutes of Elenctic Theology, vol. 3",
+              "ref": "questions 8–11 (pp. 41–86)",
+              "ranges": [
+                [
+                  41,
+                  86
+                ]
+              ],
+              "driver": true
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Response paper",
+              "type": "assignment",
+              "note": "400–500 words on the reading, uploaded to Moodle before class starts. One theological concept assessed (7 pts) plus application to local church life (3 pts)."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-09",
+          "topic": "Marks of the True Church, part 1",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Turretin, Institutes of Elenctic Theology, vol. 3",
+              "ref": "questions 12–13 (pp. 86–120)",
+              "ranges": [
+                [
+                  86,
+                  120
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 2,
+              "source": "Keach, Troposchemalogia",
+              "ref": "the set section",
+              "estPages": 15,
+              "estimated": true,
+              "format": "pdf",
+              "material": "Keach, Troposchemalogia"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Response paper",
+              "type": "assignment",
+              "note": "400–500 words on the reading, uploaded to Moodle before class starts. One theological concept assessed (7 pts) plus application to local church life (3 pts)."
+            },
+            {
+              "title": "Response to Keach reading",
+              "type": "paper",
+              "note": "Pick three of Keach’s metaphors for the Church and critically engage with his interpretations and conclusions, 600–700 words. Moodle.",
+              "effortMinutes": 150,
+              "startPlanning": "2027-01-19"
+            },
+            {
+              "title": "Term-paper proposal & bibliography",
+              "type": "assignment",
+              "note": "Research topic, tentative thesis and bibliography, all to be approved by the professor — the earlier it goes in, the better.",
+              "effortMinutes": 120,
+              "startPlanning": "2027-01-19"
+            }
+          ]
+        },
+        {
+          "date": "2027-02-16",
+          "topic": "Marks of the Church, part 2",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Turretin, Institutes of Elenctic Theology, vol. 3",
+              "ref": "questions 14–15 (pp. 121–146)",
+              "ranges": [
+                [
+                  121,
+                  146
+                ]
+              ],
+              "driver": true
+            }
+          ]
+        },
+        {
+          "date": "2027-02-23",
+          "topic": "What is a Minister?",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Bridges, The Christian Ministry",
+              "ref": "part 1 (pp. 1–67)",
+              "ranges": [
+                [
+                  1,
+                  67
+                ]
+              ],
+              "driver": true
+            }
+          ]
+        },
+        {
+          "date": "2027-03-02",
+          "topic": "Nature of the Minister’s work",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Bridges, The Christian Ministry",
+              "ref": "part 4, chs. 1–3 (pp. 188–239)",
+              "ranges": [
+                [
+                  188,
+                  239
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 2,
+              "source": "Article on the Pastor Theologian",
+              "ref": "provided by the professor",
+              "estPages": 20,
+              "estimated": true,
+              "format": "pdf"
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "topic": "Nature of Pastoral work",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Bridges, The Christian Ministry",
+              "ref": "part 5 (pp. 344–383)",
+              "ranges": [
+                [
+                  344,
+                  383
+                ]
+              ],
+              "driver": true
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Local Church Lesson",
+              "type": "project",
+              "dependsOnOthers": true,
+              "note": "A 30–40 minute lesson taught at your church on the doctrine of the Church or of the pastorate, with your pastor’s approval. Turn in a scan of the written feedback plus your manuscript on Moodle.",
+              "effortMinutes": 360,
+              "startPlanning": "2027-01-19"
+            },
+            {
+              "title": "Research Term-paper",
+              "type": "paper",
+              "due": "2027-03-16",
+              "dueTime": "23:59",
+              "note": "Due one week after the last class. ~2,500 words (8–10 pages) with 25–30 footnotes, SBL standards, primary and secondary sources beyond the course texts.",
+              "effortMinutes": 900,
+              "startPlanning": "2027-02-09"
+            },
+            {
+              "title": "Reading log — final percentage",
+              "type": "assignment",
+              "due": "2027-03-16",
+              "note": "All reading due. Submit your final percentage on Moodle.",
+              "effortMinutes": 20,
+              "startPlanning": "2027-03-09"
+            },
+            {
+              "title": "Feedback on a classmate’s paper",
+              "type": "assignment",
+              "due": "2027-03-23",
+              "note": "Within one week of being sent it. Say what worked and what could improve, whether the thesis was defended, what questions remain. Copy the professor — it counts toward participation.",
+              "effortMinutes": 60,
+              "startPlanning": "2027-03-16"
+            }
+          ]
+        }
+      ],
+      "grading": {
+        "source": "Grading, p. 3",
+        "categories": [
+          {
+            "id": "reading",
+            "title": "Weekly Reading Log & Response papers",
+            "weight": 40,
+            "basis": "completion",
+            "note": "One block in the syllabus, but two different things inside it: the log is a percentage you report yourself, while each response paper is marked on a 7+3 rubric. Ticking banks the optimistic end of it.",
+            "match": {
+              "any": [
+                {
+                  "kind": [
+                    "reading"
+                  ]
+                },
+                {
+                  "kind": [
+                    "assignment"
+                  ],
+                  "titleIncludes": "Response paper"
+                },
+                {
+                  "kind": [
+                    "assignment"
+                  ],
+                  "titleIncludes": "Response to Keach"
+                }
+              ]
+            }
+          },
+          {
+            "id": "paper",
+            "title": "Research Paper",
+            "weight": 40,
+            "basis": "performance",
+            "note": "~2,500 words, 25–30 footnotes, SBL. Proposal approved in Week 4.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "titleIncludes": "Research Term-paper"
+            }
+          },
+          {
+            "id": "participation",
+            "title": "Participation & Preparation",
+            "weight": 10,
+            "basis": "performance",
+            "note": "Reading before class, engaging in discussion, and giving a cohort member feedback on their term paper."
+          },
+          {
+            "id": "lesson",
+            "title": "Local Church Lesson",
+            "weight": 10,
+            "basis": "performance",
+            "note": "Taught at your church, with written feedback from those you teach.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "titleIncludes": "Local Church Lesson"
+            }
+          }
+        ],
+        "watch": [
+          "The syllabus header says 2026, but every class date it lists is a Monday in 2026 and a Tuesday in 2027 — and it says Tuesdays. The dates here are 2027. Worth one email to confirm before you plan around them.",
+          "Week 1's reading is due BEFORE the first class on Jan 19, not after it. The syllabus says so in red: each week's work is completed before that week's class.",
+          "Response papers are due at the BEGINNING of class, on Moodle — and only for weeks 1–4. After that the time goes into the research paper.",
+          "The Keach response (600–700 words) is due Feb 9, and the reading is only handed out at the first class on Jan 19. That is three weeks for a reading you do not have yet.",
+          "The term-paper proposal is due Week 4 and must be approved by the professor, so a late proposal delays the paper itself. The syllabus says the earlier the better.",
+          "The term paper is due March 16, a week after the last class — then you have one week to give a classmate feedback on theirs, copying the professor. That feedback is part of your participation grade, not a favour.",
+          "The Local Church Lesson needs your pastor's approval, a real teaching slot, and written feedback from the people you teach. None of that can be arranged in the week it is due (March 9).",
+          "The reading log is self-reported and all of it is due March 16. Nothing is checked week to week, so the log is the grade.",
+          "This syllabus's cheating policy names letting AI write or edit your work, with an immediate failing grade for the course."
         ]
       }
     }
