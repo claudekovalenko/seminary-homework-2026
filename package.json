@@ -1,0 +1,15 @@
+{
+  "name": "seminary-homework-2026",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first planner for the Fall 2026 / Spring 2027 course load.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/data-check.mjs && node tools/smoke.mjs",
+    "check:data": "node tools/data-check.mjs",
+    "check:smoke": "node tools/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

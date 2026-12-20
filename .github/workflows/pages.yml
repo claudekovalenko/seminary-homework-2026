@@ -15,7 +15,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Nothing reaches the phone without passing first. The deploy used to run
+  # unconditionally on every push to main, so a broken build shipped exactly as
+  # fast as a working one.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/data-check.mjs
+      - run: node tools/smoke.mjs
+
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     # No `environment:` block on purpose. Declaring one is the conventional way
     # to write this workflow, and it is what was failing: GitHub evaluates the

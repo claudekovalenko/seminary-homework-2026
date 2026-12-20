@@ -1533,11 +1533,22 @@ summary {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
 }
 
-/* The week at a glance: one column per day between now and the finish line. */
+/*
+ * The days between now and the finish line, wrapped into rows.
+ *
+ * This was one column per day, laid out with grid-auto-flow: column. A `1fr`
+ * track will not shrink below the width of what is in it, so once the strip ran
+ * past about eight days the row stopped fitting and pushed the whole page
+ * sideways — 1198px of it in the weeks before a term starts, when the finish
+ * line is a month out and the strip is twenty-five days long. On a phone that
+ * is a page you can drag off the edge of, and nothing on the day you write the
+ * code is long enough to show it.
+ *
+ * Wrapping keeps every day visible and cannot overflow however long the run.
+ */
 .week-aim .week-strip {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 6px;
   margin: 14px 0 12px;
 }
@@ -4026,7 +4037,18 @@ function bigTasks(data, tasks, { from = startOfToday(), minMinutes = 120 } = {})
 
 /* ---------- what the work is actually worth ---------- */
 
-/** Which tasks a grading category covers. Every field present has to match. */
+/**
+ * Which tasks a grading category covers. Every field present has to match.
+ *
+ * Exported so tools/data-check.mjs can ask the real matcher whether a category
+ * catches anything, and whether two of them catch the same piece of work. A
+ * copy of this logic in the checker would drift from it, and then agree with
+ * itself while disagreeing with the app.
+ */
+function matchesCategory(task, m) {
+  return inCategory(task, m);
+}
+
 function inCategory(task, m) {
   if (!m) return false;
   // A syllabus sometimes puts two unlike things under one weight — Ecclesial
@@ -4535,7 +4557,7 @@ function deadlines(tasks, { from = startOfToday(), withinDays = 21, includeDone 
   }
   return [...groups.values()].sort((a, b) => a.date - b.date);
 }
-return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, letterFor, gradeReport, terms, currentTerm, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
+return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, matchesCategory, letterFor, gradeReport, terms, currentTerm, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
 })();
 const __mod_notify = (() => {
 const {settings, hasFired, markFired, updateSettings} = __mod_store;
@@ -4830,7 +4852,7 @@ const {emphasisRuns, EM: EM_MARK, STRONG: STRONG_MARK} = __mod_text;
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v47 · 2026-12-19';
+const BUILD = 'v48 · 2026-12-20';
 
 let DATA = null;
 let TASKS = [];

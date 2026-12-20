@@ -712,7 +712,18 @@ export function bigTasks(data, tasks, { from = startOfToday(), minMinutes = 120 
 
 /* ---------- what the work is actually worth ---------- */
 
-/** Which tasks a grading category covers. Every field present has to match. */
+/**
+ * Which tasks a grading category covers. Every field present has to match.
+ *
+ * Exported so tools/data-check.mjs can ask the real matcher whether a category
+ * catches anything, and whether two of them catch the same piece of work. A
+ * copy of this logic in the checker would drift from it, and then agree with
+ * itself while disagreeing with the app.
+ */
+export function matchesCategory(task, m) {
+  return inCategory(task, m);
+}
+
 function inCategory(task, m) {
   if (!m) return false;
   // A syllabus sometimes puts two unlike things under one weight — Ecclesial

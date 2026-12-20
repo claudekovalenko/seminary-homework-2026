@@ -1519,11 +1519,22 @@ summary {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
 }
 
-/* The week at a glance: one column per day between now and the finish line. */
+/*
+ * The days between now and the finish line, wrapped into rows.
+ *
+ * This was one column per day, laid out with grid-auto-flow: column. A `1fr`
+ * track will not shrink below the width of what is in it, so once the strip ran
+ * past about eight days the row stopped fitting and pushed the whole page
+ * sideways — 1198px of it in the weeks before a term starts, when the finish
+ * line is a month out and the strip is twenty-five days long. On a phone that
+ * is a page you can drag off the edge of, and nothing on the day you write the
+ * code is long enough to show it.
+ *
+ * Wrapping keeps every day visible and cannot overflow however long the run.
+ */
 .week-aim .week-strip {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 6px;
   margin: 14px 0 12px;
 }

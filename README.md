@@ -170,6 +170,46 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## The checks
+
+```sh
+npm install
+npm run check
+```
+
+Two suites, and both run on every push and every pull request. **Nothing
+deploys unless they pass** — the Pages workflow now waits on them, where it used
+to ship a broken build exactly as fast as a working one.
+
+**`tools/data-check.mjs`** is fast and needs no browser. It asks whether the
+syllabus data is coherent — every class date falls on the day its course
+actually meets, page ranges run forwards, sessions are in order — and whether
+each grading category catches exactly the work it should: at least one task, and
+no task counted under two different weights. It also rebuilds and compares, so a
+committed bundle that is a build behind its sources fails here rather than
+shipping an app running code nobody has read, and it checks that `BUILD`,
+`CACHE` and the version in `index.html` all agree.
+
+**`tools/smoke.mjs`** drives the real app in a real browser, at **eight dates**
+and in both themes: before the first term, the first weeks of one, mid-term, the
+last week, between terms, the start of the spring term, mid-spring, and long
+after everything has finished. At each one it visits every view and every course
+page and fails on a console error, a thrown exception, a stray `NaN` or
+`undefined` on the page, a list item the browser has moved out of its list, or a
+page that scrolls sideways on a phone. Then it ticks something off, reloads, and
+checks it is still ticked.
+
+The dates are the point. Nearly every fault that has reached a phone was one the
+app only develops once the calendar moves — work that fell off the end of a
+term, a course that finished but kept being counted, a plan with a month of
+runway and one week's reading to spread across it. Clicking around on the day
+you wrote the code finds none of that.
+
+Both suites were checked against deliberately broken builds before being
+trusted: a version bumped in one file but not the others, a grading matcher with
+a typo, an assignment counted twice, a class moved off its meeting day, a stale
+bundle, a reverted layout fix, and a view made to throw. All seven were caught.
+
 ## Putting it on your home screen
 
 Push this branch and turn on GitHub Pages for the repo
