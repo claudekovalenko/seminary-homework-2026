@@ -8,7 +8,7 @@ import { emphasisRuns, EM as EM_MARK, STRONG as STRONG_MARK } from './text.js';
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v47 · 2026-12-19';
+const BUILD = 'v48 · 2026-12-20';
 
 let DATA = null;
 let TASKS = [];

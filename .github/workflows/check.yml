@@ -1,0 +1,28 @@
+# Runs on every push and every pull request.
+#
+# Two suites. tools/data-check.mjs is fast and needs no browser: it asks whether
+# the syllabus data is coherent, whether each grading category catches exactly
+# the work it should, and whether the committed bundle is the one the sources
+# would produce. tools/smoke.mjs drives the real app in a real browser at eight
+# different dates, because nearly every fault that has reached a phone was one
+# the app only develops once the calendar moves.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Data and build integrity
+        run: node tools/data-check.mjs
+      - name: The app, at eight dates, in both themes
+        run: node tools/smoke.mjs

@@ -1469,7 +1469,18 @@ function bigTasks(data, tasks, { from = startOfToday(), minMinutes = 120 } = {})
 
 /* ---------- what the work is actually worth ---------- */
 
-/** Which tasks a grading category covers. Every field present has to match. */
+/**
+ * Which tasks a grading category covers. Every field present has to match.
+ *
+ * Exported so tools/data-check.mjs can ask the real matcher whether a category
+ * catches anything, and whether two of them catch the same piece of work. A
+ * copy of this logic in the checker would drift from it, and then agree with
+ * itself while disagreeing with the app.
+ */
+function matchesCategory(task, m) {
+  return inCategory(task, m);
+}
+
 function inCategory(task, m) {
   if (!m) return false;
   // A syllabus sometimes puts two unlike things under one weight — Ecclesial
@@ -1978,7 +1989,7 @@ function deadlines(tasks, { from = startOfToday(), withinDays = 21, includeDone 
   }
   return [...groups.values()].sort((a, b) => a.date - b.date);
 }
-return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, letterFor, gradeReport, terms, currentTerm, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
+return { parseDate, toISO, startOfToday, addDays, daysBetween, withTime, formatDate, relativeDay, rangePages, mergeRanges, formatRanges, sliceRanges, pagesOf, minutesOf, amountLabel, isEstimated, formatMinutes, ASSUMED_CLASS_TIME, classTimeFor, classTimeIsAssumed, lastStudyDay, finishDay, targetDay, finishLineApplies, bibleUnits, spread, keyFor, sessionDate, originalDate, extensionDays, projectPace, buildTasks, dueAt, upcomingSessions, nextSessionPerCourse, windowStartFor, pace, overdue, weekStart, weekOfWork, timeOn, bigTasks, matchesCategory, letterFor, gradeReport, terms, currentTerm, quickWins, rhythmProgress, nextBlockDay, planFor, itemPct, workload, deadlines };
 })();
 const __mod_notify = (() => {
 const {settings, hasFired, markFired, updateSettings} = __mod_store;
@@ -2273,7 +2284,7 @@ const {emphasisRuns, EM: EM_MARK, STRONG: STRONG_MARK} = __mod_text;
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v47 · 2026-12-19';
+const BUILD = 'v48 · 2026-12-20';
 
 let DATA = null;
 let TASKS = [];
