@@ -819,6 +819,9 @@ export function gradeReport(course, tasks, { scores = {}, effort = {}, target = 
     weightTotal,
     weightsOff: Math.abs(weightTotal - 100) > 0.5,
     source: grading.source || null,
+    // A syllabus can be wrong in a way its own arithmetic hides: weights that
+    // add to exactly 100 twice, by two different routes. That has to be said.
+    warning: grading.warning || null,
     watch: grading.watch || [],
     earned,
     atStake,
@@ -864,7 +867,14 @@ export function terms(data, from = startOfToday()) {
 /** The term you are actually in: the first one still to finish. */
 export function currentTerm(data, from = startOfToday()) {
   const all = terms(data, from);
-  return all.find((t) => !t.finished) || all[0] || null;
+  // terms() sorts newest-last first, so the first unfinished one is the term
+  // furthest out, not the one you are in. The term you are in is the unfinished
+  // one that ends soonest; with none unfinished, the one that ended last.
+  const live = all.filter((t) => !t.finished);
+  if (live.length) {
+    return live.reduce((soonest, t) => (!soonest.last || (t.last && t.last < soonest.last) ? t : soonest));
+  }
+  return all[0] || null;
 }
 
 /* ---------- the cheap points ---------- */

@@ -58,8 +58,12 @@ const DATES = [
   ['2026-12-07', 'last week of term'],
   ['2026-12-20', 'between terms'],
   ['2027-01-20', 'first week of the spring term'],
+  ['2027-02-03', 'a week with no class but reading due'],
   ['2027-02-10', 'mid spring term'],
-  ['2027-04-01', 'after everything has finished']
+  ['2027-03-17', 'spring break'],
+  ['2027-04-01', 'late spring term'],
+  ['2027-05-05', 'the week the exegesis paper is due'],
+  ['2027-05-20', 'after everything has finished']
 ];
 
 const problems = [];
@@ -129,6 +133,12 @@ for (const [iso, why] of DATES) {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       check(`${where} ${view}: no sideways scroll (${over}px)`, over <= 1);
     }
+
+    // The header named a term written into the markup, and went on naming it a
+    // year after that term ended.
+    const named = await page.evaluate(() => document.getElementById('brand-term')?.textContent?.trim());
+    const expected = iso < '2026-12-09' ? 'Fall 2026' : 'Spring 2027';
+    check(`${where}: header names ${expected}, not "${named}"`, named === expected);
 
     check(`${where}: no console or page errors — ${errs.slice(0, 2).join(' | ')}`, errs.length === 0);
     await page.close();
