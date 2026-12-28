@@ -8,7 +8,7 @@ import { emphasisRuns, EM as EM_MARK, STRONG as STRONG_MARK } from './text.js';
 // actually running. Bump it alongside the service worker's CACHE.
 const AHEAD = 3;
 
-const BUILD = 'v48 · 2026-12-20';
+const BUILD = 'v49 · 2026-12-28';
 
 let DATA = null;
 let TASKS = [];
@@ -2783,6 +2783,60 @@ function categoryRow(r, cat) {
  * the question this page answers is "what is the best use of the next hour",
  * not "what does §5 list first".
  */
+// What a resource costs you to obtain, worst first: something the schedule
+// assigns but the syllabus never listed is the one that catches people out.
+const NEED = {
+  missing: { label: 'not on the list', cls: 'need-missing' },
+  required: { label: 'buy or borrow', cls: 'need-buy' },
+  wait: { label: 'wait — assigned in class', cls: 'need-wait' },
+  provided: { label: 'provided', cls: 'need-free' },
+  free: { label: 'free online', cls: 'need-free' },
+  optional: { label: 'optional', cls: 'need-optional' }
+};
+const NEED_ORDER = ['missing', 'required', 'wait', 'provided', 'free', 'optional'];
+
+/**
+ * The books, before the reading starts.
+ *
+ * A reading list is not the same question as a plan. "Pennington 108–168" is
+ * useless in week two if nobody said in week one that the book has to be bought
+ * — and this syllabus sets a book in its schedule that its own required list
+ * never mentions. Sorted by what it costs you to get hold of, so the things to
+ * act on before term sit at the top and the free ones at the bottom.
+ */
+function resourcesCard(course) {
+  const list = course.resources || [];
+  if (!list.length) return '';
+  const ordered = [...list].sort(
+    (a, b) => NEED_ORDER.indexOf(a.need || 'required') - NEED_ORDER.indexOf(b.need || 'required')
+  );
+  const buying = ordered.filter((x) => x.need === 'required' || x.need === 'missing').length;
+
+  return `
+    <section class="card">
+      <div class="card-head">
+        <h2>What you need to get</h2>
+        <span class="card-when">${buying} to obtain</span>
+      </div>
+      <ul class="res-list">
+        ${ordered
+          .map((x) => {
+            const n = NEED[x.need] || NEED.required;
+            return `
+          <li class="res">
+            <div class="res-head">
+              <span class="res-title">${esc(x.title)}</span>
+              <span class="res-need ${n.cls}">${esc(n.label)}</span>
+            </div>
+            ${x.by ? `<div class="res-by">${esc(x.by)}</div>` : ''}
+            ${x.note ? `<div class="res-note">${esc(x.note)}</div>` : ''}
+          </li>`;
+          })
+          .join('')}
+      </ul>
+    </section>`;
+}
+
 function viewCourse(id) {
   const course = courseById(id);
   if (!course) return `<section class="card"><h2>Not found</h2>
@@ -2848,10 +2902,12 @@ function viewCourse(id) {
       ${r.weightsOff
         ? `<p class="note warn">These weights add up to ${esc(pts(r.weightTotal))}%, not 100%. Treat the projection as rough.</p>`
         : ''}
+      ${r.warning ? `<p class="note warn">${esc(r.warning)}</p>` : ''}
       <h3 class="cat-heading">Cheapest points first</h3>
       <ul class="cats">${ordered.map((cat) => categoryRow(r, cat)).join('')}</ul>
       ${r.source ? `<p class="note muted small-note">Weights from ${esc(r.source)}.</p>` : ''}
     </section>
+    ${resourcesCard(course)}
     ${r.watch.length
       ? `<section class="card">
           <h2>Watch out for</h2>
@@ -4564,8 +4620,21 @@ window.addEventListener('hashchange', () => {
   if (next !== view) go(next);
 });
 
+/**
+ * Name the term in the header.
+ *
+ * It was written into the markup, which went stale the moment a new term
+ * started — and then sat there naming the wrong one.
+ */
+function showTerm() {
+  const now = S.currentTerm(DATA);
+  const el = $('#brand-term');
+  if (el && now) el.textContent = now.name;
+}
+
 function refresh() {
   rebuild();
+  showTerm();
   render();
 }
 
@@ -4593,6 +4662,7 @@ async function boot() {
     return;
   }
   rebuild();
+  showTerm();
   await loadExtractedIds();
   render();
 

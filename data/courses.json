@@ -11,7 +11,8 @@
     "suggest: a date the app offers for a meeting you arrange yourself — inside the window the syllabus gives, one tap to accept, and overridden the moment you pick your own.",
     "grading: per-course weights read off the syllabi. basis 'completion' means the syllabus gives credit for doing the work, so ticks drive the figure; 'performance' means only a real mark counts and the app will not guess one. watch: the things in a syllabus that cost people marks.",
     "effortMinutes on an exam is revision time, so the planner paces it instead of letting 20% of a grade arrive as a checkbox on the day. dependsOnOthers marks work that waits on somebody else's calendar and so cannot be started in its due week.",
-    "term on a course says which term it belongs to. A term whose last class has been and gone is folded away rather than dropped: work never finished in it is still counted and still tickable, it just stops being quoted alongside the term you are actually in."
+    "term on a course says which term it belongs to. A term whose last class has been and gone is folded away rather than dropped: work never finished in it is still counted and still tickable, it just stops being quoted alongside the term you are actually in.",
+    "resources on a course is what you have to obtain before the reading starts: what to buy, what is provided, what is free, and what to wait on. need: required | provided | free | wait | optional | missing (set for something the schedule assigns but the syllabus never lists)."
   ],
   "courses": [
     {
@@ -2093,6 +2094,808 @@
         ]
       },
       "term": "Spring 2027"
+    },
+    {
+      "id": "exegesis",
+      "name": "Greek Exegesis (Matthew 1–7)",
+      "short": "Exegesis",
+      "color": "#2f8f8f",
+      "term": "Spring 2027",
+      "meetingDay": "Tuesday",
+      "classTime": "17:00",
+      "endTime": "18:45",
+      "code": "GREK 5235",
+      "instructor": "Chris Bruno",
+      "location": "Aiea Heights Church, 99-400 Aiea Heights Dr, Aiea, HI 96701",
+      "syllabus": "./syllabi/greek-exegesis-grek-5235-spring-2027.pdf",
+      "credits": 3,
+      "sessions": [
+        {
+          "date": "2027-01-19",
+          "topic": "Course intro; Intro to Arcing",
+          "readings": [
+            {
+              "order": 1,
+              "source": "BibleArc — Arcing course",
+              "ref": "Lesson 1 videos, every step",
+              "estPages": 12,
+              "estimated": true,
+              "material": "BibleArc"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Reading Report 1",
+              "type": "assignment",
+              "note": "Say whether you watched the Lesson 1 videos."
+            }
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "topic": "Matthew among the Gospels; Matthew 1:1–17",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 1:1–17",
+              "estPages": 25,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Pennington, Reading the Gospels Wisely",
+              "ref": "108–168",
+              "ranges": [
+                [
+                  108,
+                  168
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 3,
+              "source": "Chrysostom, Homilies on Matthew",
+              "ref": "Homily 1",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 1:1–17 in Greek",
+              "ref": "17 verses",
+              "unit": "verses",
+              "verses": 17,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 1",
+              "type": "assignment",
+              "note": "Translate Matt 1:1–17, then 300 words on how it situates Matthew in the canon and introduces the book."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-02",
+          "topic": "No class meeting — reading week",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "1–135",
+              "ranges": [
+                [
+                  1,
+                  135
+                ]
+              ],
+              "driver": true
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 7",
+              "type": "assignment",
+              "note": "500 words: do you agree with Pennington's argument for translating as “flourishing”, and why?"
+            }
+          ]
+        },
+        {
+          "date": "2027-02-09",
+          "topic": "Matthew 1:18–25",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 1:18–25",
+              "estPages": 20,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 1",
+              "estPages": 20,
+              "estimated": true,
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 1:18–25 in Greek",
+              "ref": "8 verses",
+              "unit": "verses",
+              "verses": 8,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 2",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 1:18–25, then 100 words on the use of Isa 7:14 in Matt 1:23."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-16",
+          "topic": "Matthew 2:1–23",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 2",
+              "estPages": 25,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 2",
+              "estPages": 20,
+              "estimated": true,
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 2:1–23 in Greek",
+              "ref": "23 verses",
+              "unit": "verses",
+              "verses": 23,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 3",
+              "type": "assignment",
+              "note": "Translate 2:1–23."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-23",
+          "topic": "Matthew 3:1–17",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 3",
+              "estPages": 20,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 3",
+              "estPages": 15,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, Reading the Gospels Wisely",
+              "ref": "213–258",
+              "ranges": [
+                [
+                  213,
+                  258
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 4,
+              "source": "Chrysostom, Homilies on Matthew",
+              "ref": "Homily 10",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 3:1–17 in Greek",
+              "ref": "17 verses",
+              "unit": "verses",
+              "verses": 17,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 4",
+              "type": "assignment",
+              "note": "Translate 3:1–17."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-02",
+          "topic": "Matthew 4:1–25",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 4",
+              "estPages": 25,
+              "estimated": true,
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 4:1–25 in Greek",
+              "ref": "25 verses",
+              "unit": "verses",
+              "verses": 25,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 5",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 4:1–11."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "topic": "Matthew 5:1–16",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 5:1–16",
+              "estPages": 20,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 5",
+              "estPages": 15,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "136–168",
+              "ranges": [
+                [
+                  136,
+                  168
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 5:1–16 in Greek",
+              "ref": "16 verses",
+              "unit": "verses",
+              "verses": 16,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 6",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 5:1–16."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-16",
+          "topic": "Spring Break — no class",
+          "readings": [],
+          "assignments": []
+        },
+        {
+          "date": "2027-03-23",
+          "topic": "Matthew 5:17–48",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 5:17–48",
+              "estPages": 25,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 5",
+              "estPages": 18,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "169–208",
+              "ranges": [
+                [
+                  169,
+                  208
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 4,
+              "source": "Chrysostom, Homilies on Matthew",
+              "ref": "Homily 16",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 5:17–48 in Greek",
+              "ref": "32 verses",
+              "unit": "verses",
+              "verses": 32,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 8",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 5:43–48."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-30",
+          "topic": "Matthew 6:1–21",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 6:1–21",
+              "estPages": 22,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 6",
+              "estPages": 15,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "209–236",
+              "ranges": [
+                [
+                  209,
+                  236
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 6:1–21 in Greek",
+              "ref": "21 verses",
+              "unit": "verses",
+              "verses": 21,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 9",
+              "type": "assignment",
+              "note": "Translate 6:1–21."
+            }
+          ]
+        },
+        {
+          "date": "2027-04-06",
+          "topic": "Matthew 6:22–34",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 6:22–34",
+              "estPages": 18,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 6",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "237–252",
+              "ranges": [
+                [
+                  237,
+                  252
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 6:22–34 in Greek",
+              "ref": "13 verses",
+              "unit": "verses",
+              "verses": 13,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 10",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 6:22–34."
+            }
+          ]
+        },
+        {
+          "date": "2027-04-13",
+          "topic": "Matthew 7:1–12",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 7:1–12",
+              "estPages": 18,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 7",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "253–268",
+              "ranges": [
+                [
+                  253,
+                  268
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 4,
+              "source": "Chrysostom, Homilies on Matthew",
+              "ref": "Homily 23",
+              "estPages": 12,
+              "estimated": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 7:1–12 in Greek",
+              "ref": "12 verses",
+              "unit": "verses",
+              "verses": 12,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 11",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 7:1–12."
+            }
+          ]
+        },
+        {
+          "date": "2027-04-20",
+          "topic": "No class meeting — reading week",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Gregory of Nyssa, The Lord’s Prayer; The Beatitudes",
+              "ref": "21–175",
+              "ranges": [
+                [
+                  21,
+                  175
+                ]
+              ],
+              "driver": true,
+              "format": "pdf"
+            }
+          ],
+          "assignments": []
+        },
+        {
+          "date": "2027-04-27",
+          "topic": "Matthew 7:13–8:1",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 7:13–8:1",
+              "estPages": 20,
+              "estimated": true
+            },
+            {
+              "order": 2,
+              "source": "Leithart, Jesus as Israel",
+              "ref": "on Matt 7",
+              "estPages": 15,
+              "estimated": true
+            },
+            {
+              "order": 3,
+              "source": "Pennington, The Sermon on the Mount and Human Flourishing",
+              "ref": "269–310",
+              "ranges": [
+                [
+                  269,
+                  310
+                ]
+              ],
+              "driver": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 7:13–8:1 in Greek",
+              "ref": "29 verses",
+              "unit": "verses",
+              "verses": 29,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 12",
+              "type": "assignment",
+              "note": "Translate 7:13–8:1, then 500 words on the purpose of the Sermon on the Mount in Matthew’s Gospel."
+            }
+          ]
+        },
+        {
+          "date": "2027-05-04",
+          "topic": "Matthew 28:1–20",
+          "readings": [
+            {
+              "order": 1,
+              "source": "Matthew commentary (Carson or France)",
+              "ref": "on Matt 28",
+              "estPages": 18,
+              "estimated": true
+            },
+            {
+              "order": 9,
+              "source": "Matthew 28:1–20 in Greek",
+              "ref": "20 verses",
+              "unit": "verses",
+              "verses": 20,
+              "material": "Novum Testamentum Graece (NA28)"
+            }
+          ],
+          "assignments": [
+            {
+              "title": "Daily Assignment 13",
+              "type": "assignment",
+              "note": "Translate and diagram/arc or phrase 28:16–20, then reflect on the connections between Matthew’s opening chapters and its conclusion."
+            },
+            {
+              "title": "Exegesis Paper",
+              "type": "paper",
+              "due": "2027-05-04",
+              "dueTime": "17:00",
+              "note": "2,500 words on one of Matt 1:18–25, 2:13–15, 3:13–17, 5:31–32 or 7:1–6. Due by class time — though §V of the syllabus says May 5. Graded on content 40, argument 40, presentation 20.",
+              "effortMinutes": 900,
+              "startPlanning": "2027-03-02"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-11",
+          "topic": "Final exam",
+          "readings": [],
+          "assignments": [
+            {
+              "title": "Reading log",
+              "type": "assignment",
+              "due": "2027-05-10",
+              "note": "The percentage of the assigned reading you actually completed.",
+              "effortMinutes": 20,
+              "startPlanning": "2027-05-04"
+            },
+            {
+              "title": "Final Exam",
+              "type": "exam",
+              "atClass": true,
+              "due": "2027-05-11",
+              "dueTime": "17:59",
+              "note": "Translation, grammar and parsing — plus writing out Matthew 5:3–20 from memory, in Greek or English.",
+              "effortMinutes": 600,
+              "startPlanning": "2027-04-06"
+            },
+            {
+              "title": "Teaching lesson — notes and feedback",
+              "type": "project",
+              "due": "2027-05-12",
+              "dependsOnOthers": true,
+              "note": "A short lesson at your church on your paper’s content, with your pastor’s approval. Turn in written feedback from those you teach, with your teaching notes.",
+              "effortMinutes": 300,
+              "startPlanning": "2027-03-02"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Novum Testamentum Graece (NA28)",
+          "by": "Aland et al.",
+          "need": "required",
+          "note": "Can be accessed through Logos. You translate from it every week."
+        },
+        {
+          "title": "Jesus as Israel (Matthew Through New Eyes, vol. 1)",
+          "by": "Peter J. Leithart",
+          "need": "required",
+          "note": "Set almost every week from Feb 9 onward."
+        },
+        {
+          "title": "The Sermon on the Mount and Human Flourishing",
+          "by": "Jonathan T. Pennington",
+          "need": "required",
+          "note": "Called SMHF. 135 pages of it are due for Feb 2, the first reading week."
+        },
+        {
+          "title": "Reading the Gospels Wisely",
+          "by": "Jonathan T. Pennington",
+          "need": "missing",
+          "note": "Set as RGW for Jan 26 (pp. 108–168) and Feb 23 (pp. 213–258) — but it is NOT in the syllabus's required list. Ask before you need it."
+        },
+        {
+          "title": "The Lord’s Prayer; The Beatitudes",
+          "by": "Gregory of Nyssa",
+          "need": "provided",
+          "note": "On Populi. pp. 21–175 are due for Apr 20."
+        },
+        {
+          "title": "Homilies on the Gospel of Saint Matthew",
+          "by": "St John Chrysostom",
+          "need": "free",
+          "note": "Various versions online. Homilies 1, 10, 16 and 23 are set."
+        },
+        {
+          "title": "A Matthew commentary — Carson or France",
+          "by": "assigned on the first day",
+          "need": "wait",
+          "note": "Carson in Matthew & Mark (REBC 9), or France (NICNT). One of the two, told to you on Jan 19. Do not buy both."
+        },
+        {
+          "title": "BibleArc",
+          "by": "subscription",
+          "need": "required",
+          "note": "Lesson 1 of the Arcing course is due for the first class. You may already have this from Intermediate Greek."
+        },
+        {
+          "title": "A Theology of Matthew’s Gospel",
+          "by": "Michael J. Wilkins",
+          "need": "optional",
+          "note": "Recommended, not required."
+        }
+      ],
+      "grading": {
+        "source": "§V Course Requirements, p. 3",
+        "warning": "This syllabus gives two different breakdowns. §V's headings are Daily 40, Papers & Teaching 35, Final 15, Reading 10. §VI “Grading Proportions” says Daily 50, Paper 25, Final 15, Reading 10 — and drops the teaching lesson entirely, though §V requires it with a May 12 deadline. §V's own text also says daily work is 50%, contradicting its own 40% heading. The figures below follow §V, because it is the one that accounts for every piece of work you have to do.",
+        "categories": [
+          {
+            "id": "daily",
+            "title": "Daily Assignments",
+            "weight": 40,
+            "basis": "performance",
+            "note": "Thirteen of them: a translation, usually a diagram/arc/phrase, often a 300–500 word reflection.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "titleIncludes": "Daily Assignment"
+            },
+            "minutesPerItem": 75
+          },
+          {
+            "id": "paper",
+            "title": "Exegesis Paper",
+            "weight": 25,
+            "basis": "performance",
+            "note": "2,500 words. Content 40, argument 40, presentation 20.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "type": [
+                "paper"
+              ]
+            }
+          },
+          {
+            "id": "teaching",
+            "title": "Teaching lesson",
+            "weight": 10,
+            "basis": "performance",
+            "note": "Taught at your church on your paper's content, with written feedback turned in.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "titleIncludes": "Teaching lesson"
+            }
+          },
+          {
+            "id": "final",
+            "title": "Final Exam",
+            "weight": 15,
+            "basis": "performance",
+            "note": "Translation, grammar, parsing, and Matt 5:3–20 from memory.",
+            "match": {
+              "kind": [
+                "assignment"
+              ],
+              "type": [
+                "exam"
+              ]
+            }
+          },
+          {
+            "id": "reading",
+            "title": "Reading",
+            "weight": 10,
+            "basis": "completion",
+            "note": "A log of the percentage you actually read, submitted at the end. Self-reported.",
+            "match": {
+              "kind": [
+                "reading"
+              ]
+            }
+          }
+        ],
+        "watch": [
+          "The syllabus grades itself two different ways. §V: Daily 40, Papers & Teaching 35, Final 15, Reading 10. §VI: Daily 50, Paper 25, Final 15, Reading 10 — with no teaching line at all, even though §V makes you teach a lesson and turn in notes by May 12. §V's own body text says daily work is 50%, contradicting its own heading. Settle this in week one; it moves ten points.",
+          "The paper's due date also appears twice and differs: §V says May 5, the schedule says due by class time on May 4. Work to May 4.",
+          "Pennington's Reading the Gospels Wisely is assigned for Jan 26 and Feb 23 but is missing from the required resources list. You need it in week two.",
+          "Do not buy a Matthew commentary yet. Carson or France is assigned on the first day of class.",
+          "Attendance is a grade lever here, unlike your other courses: miss more than ONE class and the final grade can drop a letter per extra day. Absences and late arrivals must be cleared with the instructor BEFORE class starts.",
+          "Late work loses a letter grade per day, unless you got permission before the due date.",
+          "Feb 2 and Apr 20 have no class but still have reading — and Feb 2 also has a 500-word assignment. They are the two easiest weeks in the term to let slide, and they carry 135 and 155 pages.",
+          "The daily assignments are not numbered in date order: DA7 falls on Feb 2, between DA1 and DA2. Go by date, not by number.",
+          "The final makes you write out Matthew 5:3–20 from memory. That is twenty verses of memorisation, and nothing else in the course builds toward it.",
+          "The teaching lesson needs your pastor's approval and a real slot, and the written feedback has to come from people who attended. None of that can be arranged in May.",
+          "The syllabus deducts points from a “classroom participation score” for using the internet in class, but neither grading list has a participation line."
+        ]
+      }
     }
   ],
   "gradeScale": [
